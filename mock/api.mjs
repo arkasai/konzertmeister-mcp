@@ -76,11 +76,12 @@ class ApiError extends Error {
 
 function listAppointments(data, filter) {
   if (!filter.typeIds?.length) throw new ApiError(400, "typeIds is required");
+  if (filter.page === undefined) throw new ApiError(400, "page is required");
   const time = (value) => Date.parse(value);
   const fromDate = filter.dateMode === "FROM_DATE";
   const earliest = fromDate ? time(filter.filterStart ?? 0) : Date.now();
   const key = filter.sortMode === "DEADLINE" ? "statusDeadline" : "start";
-  const page = filter.page ?? 0;
+  const { page } = filter;
 
   return data.appointments
     .filter(

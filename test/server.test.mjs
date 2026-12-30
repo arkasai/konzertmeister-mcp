@@ -75,7 +75,7 @@ test("list_appointments sends the key and type ids and strips sensitive fields",
   const result = await client.callTool({ name: "list_appointments", arguments: { types: ["performance"] } });
 
   assert.equal(requests.at(-1).key, "test-key");
-  assert.deepEqual(JSON.parse(requests.at(-1).body), { typeIds: [2] });
+  assert.deepEqual(JSON.parse(requests.at(-1).body), { page: 0, typeIds: [2] });
   assert.deepEqual(JSON.parse(result.content[0].text), [{ id: 1, org: { id: 2, name: "Band" } }]);
 });
 

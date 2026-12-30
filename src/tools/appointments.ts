@@ -49,7 +49,8 @@ export function registerAppointmentTools(server: McpServer, client: Konzertmeist
       const typeIds = (types ?? (Object.keys(APPOINTMENT_TYPES) as AppointmentType[])).map(
         (type) => APPOINTMENT_TYPES[type],
       );
-      return json(await client.post("/api/v4/org/m2m/appointments", { ...filter, typeIds }));
+      // The API rejects requests without a page, although its specification marks it optional.
+      return json(await client.post("/api/v4/org/m2m/appointments", { page: 0, ...filter, typeIds }));
     },
   );
 
