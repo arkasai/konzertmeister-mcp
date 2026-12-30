@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "konzertmeister": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["dist/index.js"],
+      "tools": ["*"]
+    }
+  }
+}
